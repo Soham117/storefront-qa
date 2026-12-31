@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      update_visual_baselines:
+        description: 'Generate/refresh Ubuntu Linux visual baseline PNGs (uploaded as artifact)'
+        type: boolean
+        required: false
+        default: false
 
 jobs:
   # Job 1: Fast API Gate — runs without installing any browser!
@@ -42,7 +48,7 @@ jobs:
           path: playwright-report/
           retention-days: 14
 
-  # Job 2: UI E2E Tests — runs ONLY if the API Fast Gate passes (needs: api-tests).
+  # Job 2: UI E2E Tests — runs ONLY if the API Fast Gate passes.
   ui-tests:
     name: UI E2E Tests (Chromium)
     needs: api-tests
@@ -73,5 +79,105 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ui-playwright-report
+          path: playwright-report/
+          retention-days: 14
+
+  # Job 3: Accessibility WCAG Scans — runs in parallel with UI tests after API Gate passes.
+  a11y-tests:
+    name: Accessibility Scans (axe-core)
+    needs: api-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Axe WCAG accessibility scans
+        run: npm run test:a11y
+
+      - name: Upload Playwright Accessibility report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: a11y-playwright-report
+          path: playwright-report/
+          retention-days: 14
+
+  # Job 4: Visual Regression (Ubuntu Linux baselines).
+  # Trigger manually with update_visual_baselines=true to generate baseline PNGs,
+  # then commit them into tests/quality/visual.spec.ts-snapshots/.
+  visual-tests:
+    name: Visual Regression (Ubuntu Linux)
+    needs: api-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check if Ubuntu baseline PNGs exist
+        id: check_baselines
+        run: |
+          if [ -d "tests/quality/visual.spec.ts-snapshots" ] && ls tests/quality/visual.spec.ts-snapshots/*.png >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Node.js
+        if: ${{ steps.check_baselines.outputs.exists == 'true' || inputs.update_visual_baselines == true }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        if: ${{ steps.check_baselines.outputs.exists == 'true' || inputs.update_visual_baselines == true }}
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        if: ${{ steps.check_baselines.outputs.exists == 'true' || inputs.update_visual_baselines == true }}
+        run: npx playwright install --with-deps chromium
+
+      - name: Generate Ubuntu baseline snapshots
+        if: ${{ inputs.update_visual_baselines == true }}
+        run: npx playwright test --project=visual --update-snapshots
+
+      - name: Upload generated Ubuntu baseline PNGs
+        if: ${{ inputs.update_visual_baselines == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ubuntu-visual-baselines
+          path: tests/quality/visual.spec.ts-snapshots/
+          retention-days: 14
+
+      - name: Run visual snapshot comparison
+        if: ${{ inputs.update_visual_baselines != true && steps.check_baselines.outputs.exists == 'true' }}
+        run: npm run test:visual
+
+      - name: Notice when baselines are not yet committed
+        if: ${{ inputs.update_visual_baselines != true && steps.check_baselines.outputs.exists == 'false' }}
+        run: |
+          echo "::notice title=Visual Baselines Pending::No Ubuntu PNG baselines committed yet. Run workflow manually with update_visual_baselines=true, download the ubuntu-visual-baselines artifact, and commit the PNGs to tests/quality/visual.spec.ts-snapshots/."
+
+      - name: Upload Playwright Visual report
+        if: ${{ !cancelled() && (steps.check_baselines.outputs.exists == 'true' || inputs.update_visual_baselines == true) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-playwright-report
           path: playwright-report/
           retention-days: 14

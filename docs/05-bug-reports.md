@@ -9,9 +9,13 @@ This file mirrors confirmed defects inside GitHub so anyone reviewing the reposi
 
 ## Confirmed Bug Summary Table
 
+Real defects discovered during automated `@axe-core/playwright` scans (`2026-12-31`). Log these into Jira **`SFQ`** and replace `Pending Jira` with the assigned ticket key (e.g., `SFQ-1`).
+
 | Jira Key | Title | Layer | Severity | Priority | Status | Related TC / Charter | Evidence |
 |---|---|---|---|---|---|---|---|
-| *(None logged yet)* | *(Run exploratory charters in `04-exploratory-notes.md` and Phases 2–4 automation to log real defects only.)* | — | — | — | — | — | — |
+| `Pending Jira` | `[A11y] Icon-only buttons lack accessible names (button-name)` — 1 node on `/`, `/login`, `/view_cart`; 2 nodes on `/products` | Accessibility | Critical (WCAG) | Medium | Verified (ready to file) | `TC-26`, `TC-27`, `TC-28`, `TC-29` | Attached `axe-report-TC-26..29.json` in Playwright report |
+| `Pending Jira` | `[A11y] Insufficient color contrast (color-contrast)` — 38 nodes on `/`, 35 on `/products`, 1 on `/login`, 4 on `/view_cart` | Accessibility | Serious (WCAG) | Medium | Verified (ready to file) | `TC-26`, `TC-27`, `TC-28`, `TC-29` | Attached `axe-report-TC-26..29.json` in Playwright report |
+| `Pending Jira` | `[A11y] Links lack discernible accessible text (link-name)` — 4 nodes on `/` | Accessibility | Serious (WCAG) | Low | Verified (ready to file) | `TC-26` | Attached `axe-report-TC-26.json` in Playwright report |
 
 ---
 

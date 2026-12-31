@@ -32,12 +32,12 @@ Links every requirement (`REQ-XX`) to its test cases (`TC-XX`), execution layer,
 | `REQ-08` | Account & Auth API supports full account lifecycle and rejects bad requests | `TC-23` | API | `@regression` | Negative / Method | `tests/api/account.api.spec.ts` | Pass |
 | `REQ-08` | Account & Auth API supports full account lifecycle and rejects bad requests | `TC-24` | API | `@regression` | Positive CRUD | `tests/api/account.api.spec.ts` | Pass |
 | `REQ-08` | Account & Auth API supports full account lifecycle and rejects bad requests | `TC-25` | API | `@smoke` | Positive CRUD | `tests/api/account.api.spec.ts` | Pass |
-| `REQ-09` | Key pages meet automated accessibility & visual regression baselines | `TC-26` | A11y | `@regression` | WCAG Scan | `tests/quality/accessibility.spec.ts` | Not Run |
-| `REQ-09` | Key pages meet automated accessibility & visual regression baselines | `TC-27` | A11y | `@regression` | WCAG Scan | `tests/quality/accessibility.spec.ts` | Not Run |
-| `REQ-09` | Key pages meet automated accessibility & visual regression baselines | `TC-28` | A11y | `@regression` | WCAG Scan | `tests/quality/accessibility.spec.ts` | Not Run |
-| `REQ-09` | Key pages meet automated accessibility & visual regression baselines | `TC-29` | A11y | `@regression` | WCAG Scan | `tests/quality/accessibility.spec.ts` | Not Run |
-| `REQ-09` | Key pages meet automated accessibility & visual regression baselines | `TC-30` | Visual | `@regression` | Snapshot Diff | `tests/quality/visual.spec.ts` | Not Run |
-| `REQ-09` | Key pages meet automated accessibility & visual regression baselines | `TC-31` | Visual | `@regression` | Snapshot Diff | `tests/quality/visual.spec.ts` | Not Run |
+| `REQ-09` | Key pages meet automated accessibility & visual regression baselines | `TC-26` | A11y | `@regression` | WCAG Scan | `tests/quality/accessibility.spec.ts` | Pass (known baseline logged) |
+| `REQ-09` | Key pages meet automated accessibility & visual regression baselines | `TC-27` | A11y | `@regression` | WCAG Scan | `tests/quality/accessibility.spec.ts` | Pass (known baseline logged) |
+| `REQ-09` | Key pages meet automated accessibility & visual regression baselines | `TC-28` | A11y | `@regression` | WCAG Scan | `tests/quality/accessibility.spec.ts` | Pass (known baseline logged) |
+| `REQ-09` | Key pages meet automated accessibility & visual regression baselines | `TC-29` | A11y | `@regression` | WCAG Scan | `tests/quality/accessibility.spec.ts` | Pass (known baseline logged) |
+| `REQ-09` | Key pages meet automated accessibility & visual regression baselines | `TC-30` | Visual | `@regression` | Snapshot Diff | `tests/quality/visual.spec.ts` | Pending Ubuntu Baseline |
+| `REQ-09` | Key pages meet automated accessibility & visual regression baselines | `TC-31` | Visual | `@regression` | Snapshot Diff | `tests/quality/visual.spec.ts` | Pending Ubuntu Baseline |
 
 ## Coverage Summary
 - **Requirements covered:** 9 / 9 (`100%`)
