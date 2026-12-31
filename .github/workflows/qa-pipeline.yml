@@ -34,10 +34,44 @@ jobs:
       - name: Run Playwright API tests
         run: npm run test:api
 
-      - name: Upload Playwright HTML report
+      - name: Upload Playwright API report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: api-playwright-report
+          path: playwright-report/
+          retention-days: 14
+
+  # Job 2: UI E2E Tests — runs ONLY if the API Fast Gate passes (needs: api-tests).
+  ui-tests:
+    name: UI E2E Tests (Chromium)
+    needs: api-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright UI tests
+        run: npm run test:ui
+
+      - name: Upload Playwright UI report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-playwright-report
           path: playwright-report/
           retention-days: 14

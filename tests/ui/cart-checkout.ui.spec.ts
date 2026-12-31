@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { AccountClient } from '../../src/api/AccountClient';
+import { AuthPage } from '../../src/pages/AuthPage';
+import { CartCheckoutPage } from '../../src/pages/CartCheckoutPage';
+import { ProductsPage } from '../../src/pages/ProductsPage';
 import { blockAdsAndConsent } from '../../src/utils/network';
 import { buildUniqueUser } from '../../src/utils/test-data';
 
@@ -9,57 +12,48 @@ test.describe('Cart & Checkout UI (REQ-04)', () => {
   });
 
   test('TC-08: Add product to cart and verify name, price, and quantity', { tag: '@smoke' }, async ({ page }) => {
-    await page.goto('/products');
+    const products = new ProductsPage(page);
+    const cart = new CartCheckoutPage(page);
 
-    const firstCard = page.locator('.features_items .product-image-wrapper').first();
-    const expectedName = (await firstCard.locator('.productinfo p').textContent())?.trim() ?? '';
-    const expectedPrice = (await firstCard.locator('.productinfo h2').textContent())?.trim() ?? '';
+    await products.goto();
+    const added = await products.addFirstProductToCartAndOpenCart();
 
-    await firstCard.locator('.productinfo .add-to-cart').click();
-    await page.locator('#cartModal').getByRole('link', { name: 'View Cart' }).click();
-
-    const firstRow = page.locator('#cart_info_table tbody tr').first();
-    await expect(firstRow.locator('.cart_description h4 a')).toHaveText(expectedName);
-    await expect(firstRow.locator('.cart_price p')).toHaveText(expectedPrice);
-    await expect(firstRow.locator('.cart_quantity button')).toHaveText('1');
-    await expect(firstRow.locator('.cart_total_price')).toHaveText(expectedPrice);
+    await expect(cart.firstCartRow.locator('.cart_description h4 a')).toHaveText(added.name);
+    await expect(cart.firstCartRow.locator('.cart_price p')).toHaveText(added.price);
+    await expect(cart.firstCartRow.locator('.cart_quantity button')).toHaveText('1');
+    await expect(cart.firstCartRow.locator('.cart_total_price')).toHaveText(added.price);
   });
 
   test('TC-09: Complete checkout order as logged-in user', { tag: '@regression' }, async ({ page, request }) => {
     const accounts = new AccountClient(request);
+    const auth = new AuthPage(page);
+    const products = new ProductsPage(page);
+    const cart = new CartCheckoutPage(page);
     const user = buildUniqueUser();
     await accounts.createAccount(user);
 
     try {
-      await page.goto('/login');
-      await page.locator('[data-qa="login-email"]').fill(user.email);
-      await page.locator('[data-qa="login-password"]').fill(user.password);
-      await page.locator('[data-qa="login-button"]').click();
+      await auth.goto();
+      await auth.login(user.email, user.password);
       await expect(page.getByText(`Logged in as ${user.name}`)).toBeVisible();
 
-      await page.goto('/products');
-      await page.locator('.features_items .product-image-wrapper').first().locator('.productinfo .add-to-cart').click();
-      await page.locator('#cartModal').getByRole('link', { name: 'View Cart' }).click();
-      await expect(page).toHaveURL(/\/view_cart/);
-      // "Proceed To Checkout" has no href and binds via jQuery on page load;
-      // wait for load before clicking so the handler is attached.
-      await page.waitForLoadState('load');
+      await products.goto();
+      await products.addFirstProductToCartAndOpenCart();
 
-      await page.locator('a.check_out').click();
-      await expect(page).toHaveURL(/\/checkout/);
-      await expect(page.locator('#address_delivery')).toContainText(user.address1);
-      await page.locator('textarea[name="message"]').fill('QA portfolio checkout verification.');
-      await page.getByRole('link', { name: 'Place Order' }).click();
+      await cart.proceedToCheckout();
+      await expect(cart.deliveryAddressBox).toContainText(user.address1);
+      await cart.placeOrder('QA portfolio checkout verification.');
 
       // Non-real demo payment details for Automation Exercise's mock form
-      await page.locator('[data-qa="name-on-card"]').fill(user.name);
-      await page.locator('[data-qa="card-number"]').fill('4242424242424242');
-      await page.locator('[data-qa="cvc"]').fill('123');
-      await page.locator('[data-qa="expiry-month"]').fill('12');
-      await page.locator('[data-qa="expiry-year"]').fill('2030');
-      await page.locator('[data-qa="pay-button"]').click();
+      await cart.submitDemoPayment({
+        nameOnCard: user.name,
+        cardNumber: '4242424242424242',
+        cvc: '123',
+        expiryMonth: '12',
+        expiryYear: '2030',
+      });
 
-      await expect(page.locator('[data-qa="order-placed"]')).toBeVisible();
+      await expect(cart.orderPlacedBanner).toBeVisible();
       await expect(page.getByText('Congratulations! Your order has been confirmed!')).toBeVisible();
     } finally {
       await accounts.deleteAccount(user.email, user.password);
