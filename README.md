@@ -2,7 +2,7 @@
 
 A beginner-friendly, full-stack QA portfolio project testing **[Automation Exercise](https://automationexercise.com)** across manual QA documentation, API testing, end-to-end UI automation, accessibility scans, visual regression checks, and CI/CD.
 
-> **Status:** Phase 0 — Project setup in progress.
+> **Status:** Phase 1 — Manual QA foundation complete (exploratory execution & Jira logging pending).
 
 ## Tech Stack
 - **Language:** TypeScript
@@ -11,11 +11,18 @@ A beginner-friendly, full-stack QA portfolio project testing **[Automation Exerc
 - **Accessibility Testing:** `@axe-core/playwright`
 - **Reporting:** Playwright HTML Report (with traces, screenshots & videos on failure)
 - **CI/CD:** GitHub Actions (API fast gate → UI + A11y + Visual)
-- **Manual QA & Bug Tracking:** Markdown + CSV (`docs/`) + Jira Free
+- **Manual QA & Bug Tracking:** Markdown + CSV (`docs/`) + Jira Cloud Free (`SFQ` space)
+
+## Manual QA Documentation (`docs/`)
+- [Test Plan](docs/01-test-plan.md) — scope, test pyramid, SUT quirks, entry/exit criteria, risks
+- [Requirements Traceability Matrix (RTM)](docs/02-rtm.md) — maps `REQ-01..09` → `TC-01..31` → spec files
+- [Test Cases (CSV)](docs/03-test-cases.csv) — 31 structured test cases (importable into Excel / Sheets)
+- [Exploratory Testing Charters](docs/04-exploratory-notes.md) — guided manual bug-hunting + keyboard checklist
+- [Bug Reports & Jira Summary](docs/05-bug-reports.md) — Jira `SFQ` bug template & defect summary table
 
 ## Project Roadmap
 - [x] **Phase 0:** Repository setup, TypeScript & Playwright configuration
-- [ ] **Phase 1:** Test Plan, RTM, Test Cases (CSV), Exploratory Notes & Jira Bug Reports
+- [x] **Phase 1:** Test Plan, RTM, 31 Test Cases (CSV), Exploratory Notes & Jira Bug Template
 - [ ] **Phase 2:** Automated API tests, Zod schema validation & CI Job 1
 - [ ] **Phase 3:** End-to-end UI tests (plain → refactored to Page Object Model) & CI Job 2
 - [ ] **Phase 4:** Accessibility (`axe-core`) baseline, Visual snapshots (Linux CI) & Final Summary
