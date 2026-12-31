@@ -7,16 +7,16 @@ Links every requirement (`REQ-XX`) to its test cases (`TC-XX`), execution layer,
 
 | REQ ID | Requirement Summary | TC ID | Layer | Tag | Technique | Planned Spec File | Status |
 |---|---|---|---|---|---|---|---|
-| `REQ-01` | User can register a new account | `TC-01` | UI | `@smoke` | Positive E2E | `tests/ui/auth.ui.spec.ts` | Not Run |
-| `REQ-02` | Auth rejects duplicates, bad passwords & empty fields; supports valid login/logout | `TC-02` | UI | `@regression` | Negative / EP | `tests/ui/auth.ui.spec.ts` | Not Run |
-| `REQ-02` | Auth rejects duplicates, bad passwords & empty fields; supports valid login/logout | `TC-03` | UI | `@smoke` | Positive | `tests/ui/auth.ui.spec.ts` | Not Run |
-| `REQ-02` | Auth rejects duplicates, bad passwords & empty fields; supports valid login/logout | `TC-04` | UI | `@regression` | Negative / EP | `tests/ui/auth.ui.spec.ts` | Not Run |
-| `REQ-02` | Auth rejects duplicates, bad passwords & empty fields; supports valid login/logout | `TC-05` | UI | `@regression` | Boundary / Required | `tests/ui/auth.ui.spec.ts` | Not Run |
-| `REQ-03` | User can search products by keyword | `TC-06` | UI | `@smoke` | Positive | `tests/ui/catalog.ui.spec.ts` | Not Run |
-| `REQ-03` | User can search products by keyword | `TC-07` | UI | `@regression` | Negative / Boundary | `tests/ui/catalog.ui.spec.ts` | Not Run |
-| `REQ-04` | User can add products to cart and complete checkout | `TC-08` | UI | `@smoke` | Positive | `tests/ui/cart-checkout.ui.spec.ts` | Not Run |
-| `REQ-04` | User can add products to cart and complete checkout | `TC-09` | UI | `@regression` | Positive E2E | `tests/ui/cart-checkout.ui.spec.ts` | Not Run |
-| `REQ-05` | User can submit the Contact Us inquiry form | `TC-10` | UI | `@regression` | Positive | `tests/ui/contact.ui.spec.ts` | Not Run |
+| `REQ-01` | User can register a new account | `TC-01` | UI | `@smoke` | Positive E2E | `tests/ui/auth.ui.spec.ts` | Pass |
+| `REQ-02` | Auth rejects duplicates, bad passwords & empty fields; supports valid login/logout | `TC-02` | UI | `@regression` | Negative / EP | `tests/ui/auth.ui.spec.ts` | Pass |
+| `REQ-02` | Auth rejects duplicates, bad passwords & empty fields; supports valid login/logout | `TC-03` | UI | `@smoke` | Positive | `tests/ui/auth.ui.spec.ts` | Pass |
+| `REQ-02` | Auth rejects duplicates, bad passwords & empty fields; supports valid login/logout | `TC-04` | UI | `@regression` | Negative / EP | `tests/ui/auth.ui.spec.ts` | Pass |
+| `REQ-02` | Auth rejects duplicates, bad passwords & empty fields; supports valid login/logout | `TC-05` | UI | `@regression` | Boundary / Required | `tests/ui/auth.ui.spec.ts` | Pass |
+| `REQ-03` | User can search products by keyword | `TC-06` | UI | `@smoke` | Positive | `tests/ui/catalog.ui.spec.ts` | Pass |
+| `REQ-03` | User can search products by keyword | `TC-07` | UI | `@regression` | Negative / Boundary | `tests/ui/catalog.ui.spec.ts` | Pass |
+| `REQ-04` | User can add products to cart and complete checkout | `TC-08` | UI | `@smoke` | Positive | `tests/ui/cart-checkout.ui.spec.ts` | Pass |
+| `REQ-04` | User can add products to cart and complete checkout | `TC-09` | UI | `@regression` | Positive E2E | `tests/ui/cart-checkout.ui.spec.ts` | Pass |
+| `REQ-05` | User can submit the Contact Us inquiry form | `TC-10` | UI | `@regression` | Positive | `tests/ui/contact.ui.spec.ts` | Pass |
 | `REQ-06` | Products & Brands API returns valid lists and rejects unsupported methods | `TC-11` | API | `@smoke` | Positive + Schema | `tests/api/products.api.spec.ts` | Pass |
 | `REQ-06` | Products & Brands API returns valid lists and rejects unsupported methods | `TC-12` | API | `@regression` | Negative / Method | `tests/api/products.api.spec.ts` | Pass |
 | `REQ-06` | Products & Brands API returns valid lists and rejects unsupported methods | `TC-13` | API | `@smoke` | Positive + Schema | `tests/api/products.api.spec.ts` | Pass |
