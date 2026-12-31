@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment variables (never commit real credentials/secrets)
+.env
+.env.local
+
+# Playwright generated outputs
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Logs & OS clutter
+*.log
+.DS_Store
+Thumbs.db
