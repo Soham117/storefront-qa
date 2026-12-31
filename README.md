@@ -1,8 +1,10 @@
 # storefront-qa
 
+[![QA Pipeline](https://github.com/Soham117/storefront-qa/actions/workflows/qa-pipeline.yml/badge.svg)](https://github.com/Soham117/storefront-qa/actions/workflows/qa-pipeline.yml)
+
 A beginner-friendly, full-stack QA portfolio project testing **[Automation Exercise](https://automationexercise.com)** across manual QA documentation, API testing, end-to-end UI automation, accessibility scans, visual regression checks, and CI/CD.
 
-> **Status:** Phase 1 — Manual QA foundation complete (exploratory execution & Jira logging pending).
+> **Status:** Phase 2 — Automated API suite (15/15 passing), Zod contract schemas & GitHub Actions API gate added.
 
 ## Tech Stack
 - **Language:** TypeScript
@@ -23,7 +25,7 @@ A beginner-friendly, full-stack QA portfolio project testing **[Automation Exerc
 ## Project Roadmap
 - [x] **Phase 0:** Repository setup, TypeScript & Playwright configuration
 - [x] **Phase 1:** Test Plan, RTM, 31 Test Cases (CSV), Exploratory Notes & Jira Bug Template
-- [ ] **Phase 2:** Automated API tests, Zod schema validation & CI Job 1
+- [x] **Phase 2:** Automated API tests (`TC-11..TC-25`), Zod schema validation, `AccountClient` refactor & CI Job 1
 - [ ] **Phase 3:** End-to-end UI tests (plain → refactored to Page Object Model) & CI Job 2
 - [ ] **Phase 4:** Accessibility (`axe-core`) baseline, Visual snapshots (Linux CI) & Final Summary
 
